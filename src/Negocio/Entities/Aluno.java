@@ -1,4 +1,4 @@
-package Entities;
+package Negocio.Entities;
 
 public class Aluno extends Pessoa {
     private String id;
@@ -22,7 +22,7 @@ public class Aluno extends Pessoa {
     //To String
 
     public String toString(){
-        return "Entities.Aluno: " + this.getNome() + " CPF: " + this.getCpf() + " E-MAIL: " + this.getEmail() + " Número: " + this.getNumero();
+        return "Negocio.Entities.Aluno: " + this.getNome() + " CPF: " + this.getCpf() + " E-MAIL: " + this.getEmail() + " Número: " + this.getNumero();
     }
 
 

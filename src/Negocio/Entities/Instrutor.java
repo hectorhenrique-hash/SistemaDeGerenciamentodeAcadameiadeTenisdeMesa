@@ -1,4 +1,4 @@
-package Entities;
+package Negocio.Entities;
 
 public class Instrutor extends Pessoa {
 

@@ -1,11 +1,11 @@
-package Entities;
+package Negocio.Entities;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class Reserva {
 
-    private int id;
+    private String id;
     private Instrutor instrutor;
     private Mesa mesa;
     private Aluno aluno1;
@@ -13,9 +13,9 @@ public class Reserva {
     private DateTimeFormatter fmt1 = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
     private LocalDateTime horario;
 
-    //Entities.Reserva aluno x aluno
+    //Negocio.Entities.Reserva aluno x aluno
     public Reserva(Instrutor instrutor, Mesa mesa, Aluno aluno, String horario){
-        this.id = (int) Math.random()*49 +1;
+        this.id = Integer.toString((int) Math.random()*49 +1);
         this.instrutor = instrutor;
         this.mesa = mesa;
         this.aluno1 = aluno;
@@ -40,20 +40,20 @@ public class Reserva {
         return aluno2;
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 
     public String toString(){
         if (this.instrutor == null){
-            return "Entities.Reserva: " + id + "Alunos: " + aluno1 + ", " + aluno2 + "Entities.Mesa: " + mesa + ", " + horario.format(fmt1);
+            return "Negocio.Entities.Reserva: " + id + "Alunos: " + aluno1 + ", " + aluno2 + "Negocio.Entities.Mesa: " + mesa + ", " + horario.format(fmt1);
         }
         else {
-            return "Entities.Reserva: " + id + "Entities.Aluno: " + aluno1 + ", Entities.Instrutor: " + instrutor + "Entities.Mesa: " + mesa + ", " + horario.format(fmt1);
+            return "Negocio.Entities.Reserva: " + id + "Negocio.Entities.Aluno: " + aluno1 + ", Negocio.Entities.Instrutor: " + instrutor + "Negocio.Entities.Mesa: " + mesa + ", " + horario.format(fmt1);
         }
     }
 
