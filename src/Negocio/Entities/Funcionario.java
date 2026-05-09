@@ -1,17 +1,27 @@
-package Entities;
+package Negocio.Entities;
 
 public class Funcionario {
 
     String nome;
+    String id;
     String cargo;
     String login;
     String senha;
 
-    public Funcionario(String nome, String cargo, String login, String senha){
+    public Funcionario(String nome, String id,String cargo, String login, String senha){
         this.nome = nome;
+        this.id = id;
         this.cargo = cargo;
         this.login = login;
         this.senha = senha;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
     }
 
     public String getNome(){
@@ -30,14 +40,9 @@ public class Funcionario {
     public void setNome(String nome){
         this.nome = nome;
     }
-    public String setCargo(String cargo){
-        if (!cargo.equals("Administrador") && !cargo.equals("Recepcionista")){
-            return "Cargo Inválido";
-        }
-        else {
+    public void setCargo(String cargo){
             this.cargo = cargo;
-            return "Cargo Atualizado!";
-        }
+
     }
     public void setLogin(String login){
         this.login = login;
@@ -46,9 +51,6 @@ public class Funcionario {
 
         if (login.equals(this.login)) {
             this.senha = senha;
-        }
-        else {
-            System.out.println("Senha incorreta!");
         }
     }
 

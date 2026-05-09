@@ -1,59 +1,69 @@
 package Repositorys;
 
-import Entities.Mesa;
+import Negocio.Entities.Instrutor;
+import Negocio.Entities.Mesa;
 
-public class MesaRepositorio {
+public class MesaRepositorio implements Repositorios<Mesa, Integer> {
 
+    //Declaraçao da Instancia
+    private static MesaRepositorio instancia;
+
+    //Atributos
     private static Mesa[] listaDeMesas = new Mesa[8];
     private static int proximoEspaco = 0;
 
-    public static void adicionarMesa(Mesa mesa){
-        if(proximoEspaco>=listaDeMesas.length){
-            System.out.println("Impossível adicionar mesa, número máximo excedido!");
-        } else {
-            listaDeMesas[proximoEspaco] = mesa;
-            proximoEspaco++;
+    //Construtor
+    private MesaRepositorio(){}
+
+    //Instanciação
+    public static MesaRepositorio getInstancia(){
+        if(instancia == null){
+            instancia = new MesaRepositorio();
         }
+        return instancia;
     }
-    public static void removerMesa(int numero){
 
-        boolean encontrada = false;
-        for (int i = 0; i<proximoEspaco; i++){
-            if(listaDeMesas[i].getNumero() == numero){
-
-                listaDeMesas [i] = null;
-                // Junta de novo a Lista
-                for(int j = i ; j <proximoEspaco -1 ;j++){
-                    listaDeMesas[j] = listaDeMesas[j+1];
-                }
-                proximoEspaco --;
-                System.out.println("Mesa "+ numero +" exlcuida!");
-                break;
-
-
-            }
-        }
-        if (!encontrada){
-            System.out.println("Mesa" + numero + " não existe!");
-        }
-
+    //Métodos da Interface
+    @Override
+    public void adicionar(Mesa mesa) {
+        listaDeMesas[proximoEspaco] = mesa;
+        proximoEspaco++;
     }
-    public static String consultaMesa(int numero) {
-        String resultado = "Mesa não Encontrada!";
+    @Override
+    public void remover(Integer numero) {
         for (int i = 0; i < proximoEspaco; i++) {
             if (listaDeMesas[i].getNumero() == numero) {
-                resultado = listaDeMesas[i].toString();
+                for (int j = i; j < proximoEspaco - 1; j++) {
+                    listaDeMesas[j] = listaDeMesas[j + 1];
+                }
+                listaDeMesas[proximoEspaco - 1] = null;
+                proximoEspaco--;
+                return;
             }
-
         }
-        return resultado;
     }
-    public static String listarTodasAsMesas(){
-        StringBuilder sb = new StringBuilder();
-        sb.append("LISTA DE MESAS: ");
-            for(Mesa mesa: listaDeMesas){
-                sb.append(mesa.toString());
+
+    @Override
+    public Mesa consultar(Integer numero) {
+        for (int i = 0; i < proximoEspaco; i++) {
+            if (listaDeMesas[i].getNumero() == numero) {
+                return listaDeMesas[i];
             }
-            return sb.toString();
         }
+        return null;
+    }
+
+    @Override
+    public boolean estaCheia() {
+        return proximoEspaco >= listaDeMesas.length;
+    }
+
+    @Override
+    public String listar() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < proximoEspaco; i++) {
+            sb.append(i+1+"- "+listaDeMesas[i]).append("\n");
+        }
+        return sb.toString();
+    }
 }

@@ -1,12 +1,12 @@
-package Entities;
+package Negocio.Entities;
 
 public class Mesa {
 
-    int numero;
+    Integer numero;
     String tipo;
     String status;
 
-    public Mesa (int numero, String tipo, String status){
+    public Mesa (Integer numero, String tipo, String status){
         this.numero = numero;
         this.tipo = tipo;
         this.status = status;
@@ -23,17 +23,11 @@ public class Mesa {
         return this.numero;
     }
     //Setters
-    public void setNumero(int numero1){
+    public void setNumero(Integer numero1){
         this.numero = numero1;
     }
-    public String mudarStatus(String status){
-        if ((!status.equals("Ocupada") && !status.equals("em Manutenção") && !status.equals("Disponível"))) {
-            return null;
-        }
-        else{
-            this.status = status;
-            return "Status Atualizado para: " + status;
-        }
+    public void mudarStatus(String status) {
+        this.status = status;
     }
     @Override
     public String toString(){

@@ -1,74 +1,77 @@
 package Repositorys;
 
-import Entities.Mesa;
-import Entities.Pessoa;
-import Entities.Reserva;
+import Negocio.Entities.Reserva;
 
-import java.util.Locale;
+public class ReservaRepositorio implements Repositorios<Reserva, String> {
+    //Declaraçao da Instancia
+    private static ReservaRepositorio instancia;
 
-public class ReservaRepositorio {
-    private static Reserva[]listaDeReservas = new Reserva[80];
+    //Atributos
+    private static Reserva[] listaDeReservas = new Reserva[80];
     private static int proximoEspaco = 0;
 
+    //Construtor
+    private ReservaRepositorio() {}
 
-    public static void adicionarReserva(Reserva reserva){
-        if(proximoEspaco>=listaDeReservas.length){
-            System.out.println("Impossível adicionar reserva, número máximo excedido!");
-        } else {
-            listaDeReservas[proximoEspaco] = reserva;
-            proximoEspaco++;
+    //Instanciação
+    public static ReservaRepositorio getInstancia(){
+        if (instancia == null){
+            instancia = new ReservaRepositorio();
         }
+        return instancia;
     }
-    public static void removerReserva(int id){
 
-        boolean encontrada = false;
-        for (int i = 0; i<proximoEspaco; i++){
-            if(listaDeReservas[i].getId() == id){
-                encontrada = true;
-                listaDeReservas [i] = null;
-                // Junta de novo a Lista
-                for(int j = i ; j <proximoEspaco -1 ;j++){
-                    listaDeReservas[j] = listaDeReservas[j+1];
-                }
-                proximoEspaco --;
-                System.out.println("Reserva "+ id +" exlcuida!");
-                break;
-            }
-        }
-        if (!encontrada){
-            System.out.println("Mesa" + id + " não existe!");
-        }
+    //Métodos da Interface
+    @Override
+    public void adicionar(Reserva reserva) {
+        listaDeReservas[proximoEspaco] = reserva;
+        proximoEspaco++;
     }
-    public static String consultaReserva(int id) {
-        String resultado = "Reserva não Encontrada!";
+    @Override
+    public void remover(String id) {
         for (int i = 0; i < proximoEspaco; i++) {
-            if (listaDeReservas[i].getId() == id) {
-                 return resultado = listaDeReservas[i].toString();
+            if (listaDeReservas[i].getId().equals(id)) {
+                for (int j = i; j < proximoEspaco - 1; j++) {
+                    listaDeReservas[j] = listaDeReservas[j + 1];
+                }
+                listaDeReservas[proximoEspaco - 1] = null;
+                proximoEspaco--;
+                return;
             }
         }
-        return resultado;
     }
 
-    public static String historicoReserva(String nome){
-        StringBuilder sb = new StringBuilder();
-        boolean encontrou= false;
-        for (int i = 0 ; i< proximoEspaco ; i++){
-            Reserva r = listaDeReservas[i];
-
-            boolean ehAluno1 = (r.getAluno1() != null && r.getAluno1().getNome().equalsIgnoreCase(nome));
-            boolean ehAluno2 = (r.getAluno2() != null && r.getAluno2().getNome().equalsIgnoreCase(nome));
-            boolean ehInstrutor = (r.getInstrutor() != null && r.getInstrutor().getNome().equalsIgnoreCase(nome));
-
-            if (ehAluno1 || ehAluno2 || ehInstrutor) {
-                sb.append(r).append("\n");
-                encontrou = true;
+    @Override
+    public Reserva consultar(String id) {
+        for (int i = 0; i < proximoEspaco; i++) {
+            if (listaDeReservas[i].getId().equals(id)) {
+                return listaDeReservas[i];
             }
-
         }
-        if (!encontrou){
-            sb.append("Nome não Encontrado!");
+        return null;
+    }
+    @Override
+    public boolean estaCheia() {
+        return proximoEspaco >= listaDeReservas.length;
+    }
+    @Override
+    public String listar() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < proximoEspaco; i++) {
+            sb.append(i+1+"- "+listaDeReservas[i]).append("\n");
         }
         return sb.toString();
+    }
+    // Método Extra
+    public boolean alunoTemReserva(String idAluno) {
+        for (int i = 0; i < proximoEspaco; i++) {
+            Reserva r = listaDeReservas[i];
+            if ((r.getAluno1() != null && r.getAluno1().getId().equals(idAluno)) ||
+                    (r.getAluno2() != null && r.getAluno2().getId().equals(idAluno))) {
+                return true;
+            }
+        }
+        return false;
     }
 
 

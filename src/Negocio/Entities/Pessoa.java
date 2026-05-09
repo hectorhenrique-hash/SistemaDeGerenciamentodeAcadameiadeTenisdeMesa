@@ -1,4 +1,4 @@
-package Entities;
+package Negocio.Entities;
 
 public abstract class Pessoa {
     private String nome;
