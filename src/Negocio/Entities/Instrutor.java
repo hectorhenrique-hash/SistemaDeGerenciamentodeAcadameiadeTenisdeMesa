@@ -26,7 +26,7 @@ public class Instrutor extends Pessoa {
 
     @Override
     public String toString() {
-        return "Instrutor: " + this.getNome() + " CPF: " + this.getCpf() + " CREF: " + this.getCref() + this.getEmail() + " Número: " + this.getNumero();
+        return "Instrutor: " + this.getNome() + " CPF: " + this.getCpf() + " CREF: " + this.getCref() +" EMAIL: "+ this.getEmail() + " Número: " + this.getNumero();
 
     }
 }

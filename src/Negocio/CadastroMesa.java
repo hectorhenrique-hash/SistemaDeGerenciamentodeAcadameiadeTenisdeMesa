@@ -1,32 +1,39 @@
 package Negocio;
 
 import Negocio.Entities.Mesa;
+import Negocio.Entities.Reserva;
 import Repositorys.MesaRepositorio;
+import Repositorys.ReservaRepositorio;
 
 public class CadastroMesa {
 
     private MesaRepositorio repositorio = MesaRepositorio.getInstancia();
+    private ReservaRepositorio reservaRepositorio = ReservaRepositorio.getInstancia();
 
-    public void cadastrar(Integer numero, String tipo, String status){
 
-        if(numero==null){
+    public void cadastrar(Mesa mesa){
+
+        if(repositorio.estaCheia()){
             return;
         }
-        else if(repositorio.consultar(numero) != null){
+
+        if(mesa.getNumero() == null){
             return;
         }
-        else if(tipo == null || tipo.isBlank()){
+        else if(repositorio.consultar(mesa.getNumero()) != null){
             return;
         }
-        else if(status == null || status.isBlank()){
+        else if(mesa.getTipo() == null || mesa.getTipo().isBlank()){
             return;
         }
-        else if(!tipo.equals("ITTF ")&&!tipo.equals("MDF")&&!tipo.equals("MDP")){
+        else if(mesa.getStatus() == null || mesa.getStatus().isBlank()){
             return;
-        } else if(!status.equals("Disponível") && !status.equals("Em Manutenção") && !status.equals("Ocupada")){
+        }
+        else if(!mesa.getTipo().equals("ITTF")&&!mesa.getTipo().equals("MDF")&&!mesa.getTipo().equals("MDP")){
+            return;
+        } else if(!mesa.getStatus().equals("Disponível") && !mesa.getStatus().equals("Em Manutenção") && !mesa.getStatus().equals("Ocupada")){
             return;
         }else{
-            Mesa mesa = new Mesa(numero,tipo,status);
             repositorio.adicionar(mesa);
         }
     }
@@ -41,7 +48,7 @@ public class CadastroMesa {
 
         if(mesa!= null){
             if(status!=null && !status.isBlank()){
-                if(!status.equals("Disponível") && !status.equals("Em Manutenção") && !status.equals("Ocupada!")){
+                if(!status.equals("Disponível") && !status.equals("Em Manutenção") && !status.equals("Ocupada")){
                     return;
                 } else {
                     mesa.mudarStatus(status);
@@ -60,7 +67,7 @@ public class CadastroMesa {
         Mesa mesa = repositorio.consultar(numero);
         if(mesa == null){
             return;
-        } else if (mesa.getStatus().equals("Ocupada")){
+        } else if (mesaTemReserva(numero) && mesa.getStatus().equals("Ocupada")){
             return;
         } else {
             repositorio.remover(numero);
@@ -83,5 +90,16 @@ public class CadastroMesa {
 
     public String listar(){
         return repositorio.listar();
+    }
+
+    public boolean mesaTemReserva(Integer id){
+        Reserva[]listaDeReservas = reservaRepositorio.retornarLista();
+        for(int i = 0; i<reservaRepositorio.retornarProximoEspaco();i++){
+            Reserva r = listaDeReservas[i];
+            if(r.getMesa()!=null && r.getMesa().getNumero().equals(id)){
+                return true;
+            }
+        }
+        return false;
     }
 }
