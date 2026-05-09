@@ -14,18 +14,19 @@ public class Reserva {
     private LocalDateTime horario;
 
     //Negocio.Entities.Reserva aluno x aluno
-    public Reserva(Instrutor instrutor, Mesa mesa, Aluno aluno, String horario){
-        this.id = Integer.toString((int) Math.random()*49 +1);
+    public Reserva( Instrutor instrutor, Mesa mesa, Aluno aluno, String horario){
+        this.id = String.valueOf((int)(Math.random() * 9000) + 1000);
         this.instrutor = instrutor;
         this.mesa = mesa;
         this.aluno1 = aluno;
         this.horario = LocalDateTime.parse(horario,fmt1);
     }
-    public Reserva(Aluno aluno1, Mesa mesa, Aluno aluno2, LocalDateTime horario){
+    public Reserva(Aluno aluno1, Mesa mesa, Aluno aluno2,  String horario){
+        this.id = String.valueOf((int)(Math.random() * 9000) + 1000);
         this.aluno1 = aluno1;
         this.mesa = mesa;
         this.aluno2 = aluno2;
-        this.horario = horario;
+        this.horario =LocalDateTime.parse(horario,fmt1);
     }
 
     public Instrutor getInstrutor() {
@@ -42,6 +43,12 @@ public class Reserva {
 
     public String getId() {
         return id;
+    }
+    public Mesa getMesa(){
+        return this.mesa;
+    }
+    public LocalDateTime getHorario() {
+        return horario;
     }
 
     public void setId(String id) {

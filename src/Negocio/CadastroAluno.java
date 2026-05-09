@@ -1,6 +1,7 @@
 package Negocio;
 
 import Negocio.Entities.Aluno;
+import Negocio.Entities.Reserva;
 import Repositorys.AlunoRepositorio;
 import Repositorys.ReservaRepositorio;
 
@@ -9,19 +10,30 @@ public class CadastroAluno {
     private AlunoRepositorio repositorio = AlunoRepositorio.getInstancia();
     private ReservaRepositorio reservaRepositorio = ReservaRepositorio.getInstancia();
 
-    public void cadastrar (String nome, String email, String numero, String cpf, String id){
+    public void cadastrar (Aluno aluno){
 
-        if(nome == null || nome.isBlank()){
-            System.out.println("Nome obrigatório!");
+        if(aluno.getNome() == null || aluno.getNome().isBlank()){
+            System.out.println("Nome inválido!");
+            return;
 
-        }else if(repositorio.consultar(id) != null){
+        }
+        else if(aluno.getCpf()==null||aluno.getCpf().isBlank()){
+            System.out.println("CPF inválido!");
+            return;
+
+        }else if(aluno.getId()==null || aluno.getId().isBlank()){
+            System.out.println("ID inválido!");
+            return;
+        }
+        else if(repositorio.consultar(aluno.getId()) != null){
             System.out.println("Aluno de igual ID já registrado!");
+            return;
 
         }else if(repositorio.estaCheia()){
             System.out.println("Quantidade máxima de alunos já presentes!");
+            return;
 
         }else{
-            Aluno aluno = new Aluno(nome, email, numero, cpf, id);
             repositorio.adicionar(aluno);
         }
     }
@@ -29,7 +41,6 @@ public class CadastroAluno {
     public void editar(String id, String novoNome,String novoNumero,String novoEmail){
 
         Aluno aluno = repositorio.consultar(id);
-
         if (aluno != null){
 
             if(novoNome != null && !novoNome.isBlank()){
@@ -54,7 +65,7 @@ public class CadastroAluno {
             System.out.println("Aluno de ID " +id+" não existente!");
             return;
         }
-        else if(reservaRepositorio.alunoTemReserva(id)){
+        else if(alunoTemReserva(id)){
             System.out.println("Não é possível remover aluno com reserva ativa");
             return;
         }else {
@@ -80,6 +91,18 @@ public class CadastroAluno {
     }
     public String listar(){
         return repositorio.listar();
+    }
+
+    private boolean alunoTemReserva(String idAluno) {
+        Reserva[] listaDeReservas = reservaRepositorio.retornarLista();
+        for (int i = 0; i < reservaRepositorio.retornarProximoEspaco(); i++) {
+            Reserva r = listaDeReservas[i];
+            if ((r.getAluno1() != null && r.getAluno1().getId().equals(idAluno)) ||
+                    (r.getAluno2() != null && r.getAluno2().getId().equals(idAluno))) {
+                return true;
+            }
+        }
+        return false;
     }
 
 }

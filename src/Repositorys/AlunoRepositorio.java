@@ -11,6 +11,10 @@ public class AlunoRepositorio implements Repositorios<Aluno, String> {
     private static Aluno[] listaDeAlunos = new Aluno[16];
     private static int proximoEspaco = 0;
 
+    //Construtor
+
+    private AlunoRepositorio(){}
+
     //Instanciação
     public static AlunoRepositorio getInstancia(){
         if(instancia==null){

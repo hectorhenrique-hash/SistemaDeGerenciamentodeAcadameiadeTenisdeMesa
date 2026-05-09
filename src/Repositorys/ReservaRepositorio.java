@@ -62,17 +62,10 @@ public class ReservaRepositorio implements Repositorios<Reserva, String> {
         }
         return sb.toString();
     }
-    // Método Extra
-    public boolean alunoTemReserva(String idAluno) {
-        for (int i = 0; i < proximoEspaco; i++) {
-            Reserva r = listaDeReservas[i];
-            if ((r.getAluno1() != null && r.getAluno1().getId().equals(idAluno)) ||
-                    (r.getAluno2() != null && r.getAluno2().getId().equals(idAluno))) {
-                return true;
-            }
-        }
-        return false;
+    public Reserva[] retornarLista(){
+        return listaDeReservas;
     }
-
-
+    public int retornarProximoEspaco(){
+        return proximoEspaco;
+    }
 }

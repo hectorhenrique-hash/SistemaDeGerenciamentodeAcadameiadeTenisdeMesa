@@ -1,5 +1,7 @@
 package Negocio.Entities;
 
+import java.lang.classfile.constantpool.IntegerEntry;
+
 public class Mesa {
 
     Integer numero;
@@ -19,7 +21,7 @@ public class Mesa {
     public String getStatus(){
         return this.status;
     }
-    public int getNumero(){
+    public Integer getNumero(){
         return this.numero;
     }
     //Setters
